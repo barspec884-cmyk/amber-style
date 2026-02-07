@@ -1,0 +1,286 @@
+﻿<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Amber Mixology｜Bar SPEC</title>
+
+  <style>
+    :root{
+      --bg:#0e0c0a;
+      --text:#f4ead7;
+      --muted:#c9b89b;
+      --amber:#d7b274;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Noto Sans JP", system-ui, -apple-system, sans-serif;
+      color:var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* --- ヘッダー・BACKボタンの設定 --- */
+    header{
+      position: sticky; top: 0; z-index: 20;
+      padding: 22px 16px 18px;
+      text-align:center;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(14,12,10,.95), rgba(14,12,10,.8));
+      border-bottom: 1px solid rgba(215,178,116,.14);
+    }
+    .wrap{ 
+      width:min(980px, 92vw); 
+      margin:0 auto; 
+      position: relative; /* ボタンの配置基準 */
+    }
+    
+    .back-link {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--amber);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      opacity: 0.6;
+      transition: all 0.3s ease;
+      padding: 8px 0;
+    }
+    .back-link:hover {
+      opacity: 1;
+      transform: translateY(-50%) translateX(-2px);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      color: var(--amber);
+      font-size: clamp(20px, 4vw, 32px);
+      text-transform: uppercase;
+    }
+    .sub{ color:var(--muted); font-size: 11px; letter-spacing: 0.08em; opacity: 0.8; text-transform: uppercase; }
+
+    /* スマホでタイトルがボタンと重ならないための調整 */
+    @media (max-width: 480px) {
+      h1 { padding: 0 50px; }
+      .back-link { font-size: 0; } /* スマホではBACKの文字を消してアイコンのみに */
+    }
+
+    /* --- コンテンツの設定 --- */
+    main{ padding: 14px 0 40px; }
+    .grid{ display:grid; gap: 14px; }
+    @media (min-width: 860px){ .grid{ grid-template-columns: 1fr 1fr; } }
+
+    .card{
+      border: 1px solid rgba(215,178,116,.18);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding: 14px;
+      display:flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,.2);
+      border-bottom: 1px solid rgba(215,178,116,.12);
+    }
+    .jp{ font-weight: 900; font-size: 15px; color:#fff; letter-spacing: 0.02em; }
+    .en-title{ display:block; font-size: 11px; color: var(--amber); opacity: 0.8; margin-top: 2px; font-weight: 600; }
+
+    .pill{
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(215,178,116,.3);
+      background: rgba(215,178,116,.12);
+      font-size: 10px; font-weight: 800; color: #fff;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-body{ padding: 12px 14px 14px; display:grid; gap: 10px; }
+    .kv{ border: 1px solid rgba(215,178,116,.12); background: rgba(0,0,0,.15); border-radius: 14px; padding: 10px 12px; }
+    .k{ display:block; color: var(--amber); font-weight: 800; font-size: 10px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .v{ font-size: 13px; line-height: 1.6; color: #fff; }
+    .en-sub{ display:block; font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.4; font-style: italic; }
+
+    details{ border: 1px solid rgba(215,178,116,.1); background: rgba(0,0,0,.1); border-radius: 14px; overflow:hidden; }
+    summary{ list-style:none; cursor:pointer; padding: 10px 12px; display:flex; align-items:center; justify-content: space-between; }
+    .sum-title{ color: var(--muted); font-weight: 800; font-size: 11px; text-transform: uppercase; }
+    .chev svg{ width: 14px; height: 14px; fill:none; stroke: var(--amber); stroke-width: 2.5; transition: .2s; }
+    details[open] .chev svg{ transform: rotate(180deg); }
+    .detail-body{ padding: 0 12px 12px; border-top: 1px solid rgba(215,178,116,.1); display:grid; gap: 10px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <a href="https://amber-spectrum.vercel.app/" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        BACK
+      </a>
+      
+      <h1>The Amber Mixology</h1>
+      <p class="sub">6 Essential Whisky Cocktails</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">オールド・ファッションド</div><span class="en-title">Old Fashioned</span></div>
+          <div class="pill">BUILD</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              ウイスキー 45ml / 角砂糖 1個 / ビターズ 2dash / オレンジ。
+              ビルド：グラス内で砂糖を溶かし、氷と酒を加え混ぜる。
+              <span class="en-sub">Whisky 45ml, 1 Sugar Cube, 2 dashes Bitters. Build in glass, muddle sugar with bitters, add ice and whisky, then stir.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">19世紀中頃に誕生。「古風な」という名の通り、ウイスキー本来の味を砂糖とビターズが引き立てる、カクテルの原点。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">マンハッタン</div><span class="en-title">Manhattan</span></div>
+          <div class="pill">STIR</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              ウイスキー 45ml / スイートベルモット 15ml / ビターズ 1dash / チェリー。
+              ステア：ミキシンググラスで冷やし、カクテルグラスへ。
+              <span class="en-sub">Whisky 45ml, Sweet Vermouth 15ml, 1 dash Bitters. Stir with ice in a mixing glass and strain into a chilled cocktail glass.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">「カクテルの女王」と称される、芳醇な甘みと苦味の調和。ライウイスキーを使うのが伝統的ですが、バーボンでも愛されます。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">ウイスキー・サワー</div><span class="en-title">Whisky Sour</span></div>
+          <div class="pill">SHAKE</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              ウイスキー 45ml / レモンジュース 20ml / シュガーシロップ 1tsp。
+              シェイク：材料をシェイカーに入れ、鋭くシェイクする。
+              <span class="en-sub">Whisky 45ml, Lemon Juice 20ml, 1 tsp Sugar Syrup. Shake vigorously with ice and strain into a chilled glass.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">シンプルながらバーテンダーの腕が試される一杯。柑橘の酸味とウイスキーのボディが完璧に融合した名作。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">ロブ・ロイ</div><span class="en-title">Rob Roy</span></div>
+          <div class="pill">STIR</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              スコッチウイスキー 45ml / スイートベルモット 15ml / ビターズ 1dash。
+              ステア：スコッチの個性を活かすため、丁寧にステアする。
+              <span class="en-sub">Scotch Whisky 45ml, Sweet Vermouth 15ml, 1 dash Bitters. Stir with ice in a mixing glass and strain into a cocktail glass.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">スコットランドの義賊の名を冠した、スコッチベースのマンハッタン。スモーキーな銘柄を使うとより個性が際立ちます。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">ミント・ジュレップ</div><span class="en-title">Mint Julep</span></div>
+          <div class="pill">BUILD</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              バーボン 60ml / ミント 3〜4枚 / シュガー 1tsp / クラッシュアイス。
+              ビルド：グラスでミントと砂糖を潰し、氷と酒を満たす。
+              <span class="en-sub">Bourbon 60ml, Fresh Mint, 1 tsp Sugar. Muddle mint and sugar, fill with crushed ice and bourbon, then stir until frosted.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">アメリカ南部発祥, ケンタッキーダービーの公式ドリンクとしても有名。夏の午後に愉しみたい、爽快なウイスキー体験。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div class="name"><div class="jp">ゴッドファーザー</div><span class="en-title">Godfather</span></div>
+          <div class="pill">BUILD</div>
+        </div>
+        <div class="card-body">
+          <div class="kv">
+            <span class="k">Recipe & Service / レシピと作り方</span>
+            <div class="v">
+              ウイスキー 45ml / アマレット 15ml。
+              ビルド：氷を入れたロックグラスに注ぎ、軽くステア。
+              <span class="en-sub">Whisky 45ml, Amaretto 15ml. Build in an old-fashioned glass over ice and stir gently.</span>
+            </div>
+          </div>
+          <details>
+            <summary><span class="sum-title">KNOWLEDGE</span><div class="chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"></path></svg></div></summary>
+            <div class="detail-body">
+              <div class="kv"><span class="k">Origin</span><div class="v">映画「ゴッドファーザー」公開後に広まった名作。アーモンドのようなアマレットの甘みが、ウイスキーに深いコクを与えます。</div></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>
